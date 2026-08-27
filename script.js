@@ -40,7 +40,7 @@ const CHARACTERS = [
     name: "Eleven",
     icon: "011",
     tagline: "Subject 011 // Hawkins Lab",
-    desc: "You don't wait to be told what's true — you find out yourself, cost be damned. Underneath the guardedness is someone who'd tear down a wall for the handful of people who actually got close. You're not loud about caring, but you'd never leave someone behind.",
+    desc: "You don't wait to be told what's true — you find out yourself, cost be damned. Underneath the guardedness is someone who'd tear down a wall for the handful of people who actually got [...]",
     traits: { courage: 9, loyalty: 9, curiosity: 5, independence: 6, empathy: 7 },
   },
   {
@@ -48,7 +48,7 @@ const CHARACTERS = [
     name: "Mike Wheeler",
     icon: "M",
     tagline: "The Party Leader",
-    desc: "You're the one holding the group together when everything else is falling apart. Loyalty isn't a value to you, it's a reflex — the people in your corner get all of you, no matter how strange things get.",
+    desc: "You're the one holding the group together when everything else is falling apart. Loyalty isn't a value to you, it's a reflex — the people in your corner get all of you, no matter how [...]",
     traits: { courage: 7, loyalty: 10, curiosity: 6, independence: 3, empathy: 8 },
   },
   {
@@ -56,7 +56,7 @@ const CHARACTERS = [
     name: "Dustin Henderson",
     icon: "D",
     tagline: "Chief Science Officer",
-    desc: "Every mystery is a puzzle worth solving, and you're the one insisting there's a logical explanation right up until there isn't. You lead with curiosity, but your friends always come first when it counts.",
+    desc: "Every mystery is a puzzle worth solving, and you're the one insisting there's a logical explanation right up until there isn't. You lead with curiosity, but your friends always come fir[...]",
     traits: { courage: 6, loyalty: 8, curiosity: 10, independence: 6, empathy: 7 },
   },
   {
@@ -64,7 +64,7 @@ const CHARACTERS = [
     name: "Lucas Sinclair",
     icon: "L",
     tagline: "The Voice of Reason",
-    desc: "Someone has to ask the hard questions before the group runs headfirst into danger, and that's you. You balance skepticism with real devotion — you'll push back on a bad plan, then be first to show up when it matters.",
+    desc: "Someone has to ask the hard questions before the group runs headfirst into danger, and that's you. You balance skepticism with real devotion — you'll push back on a bad plan, then be [...]",
     traits: { courage: 7, loyalty: 8, curiosity: 6, independence: 6, empathy: 6 },
   },
   {
@@ -72,7 +72,7 @@ const CHARACTERS = [
     name: "Max Mayfield",
     icon: "MX",
     tagline: "Runs on Her Own Clock",
-    desc: "You'd rather figure things out on your own terms than wait for permission. Independent, sharp, and not easily rattled, you show up for people in your own way — quieter than a speech, but it counts more.",
+    desc: "You'd rather figure things out on your own terms than wait for permission. Independent, sharp, and not easily rattled, you show up for people in your own way — quieter than a speech, [...]",
     traits: { courage: 8, loyalty: 7, curiosity: 6, independence: 9, empathy: 6 },
   },
   {
@@ -80,7 +80,7 @@ const CHARACTERS = [
     name: "Will Byers",
     icon: "W",
     tagline: "The Artist",
-    desc: "You feel things other people miss, and that sensitivity makes you the one who notices when something's wrong before anyone else does. You're gentler than the world around you, but that doesn't mean you're not paying close attention.",
+    desc: "You feel things other people miss, and that sensitivity makes you the one who notices when something's wrong before anyone else does. You're gentler than the world around you, but that [...]",
     traits: { courage: 5, loyalty: 7, curiosity: 8, independence: 4, empathy: 9 },
   },
   {
@@ -96,7 +96,7 @@ const CHARACTERS = [
     name: "Robin Buckley",
     icon: "R",
     tagline: "Three Steps Ahead",
-    desc: "Your brain runs faster than everyone else's, connecting details nobody else noticed. You'd rather work it out logically than follow the group blindly — and you usually turn out to be right.",
+    desc: "Your brain runs faster than everyone else's, connecting details nobody else noticed. You'd rather work it out logically than follow the group blindly — and you usually turn out to be [...]",
     traits: { courage: 6, loyalty: 7, curiosity: 9, independence: 8, empathy: 7 },
   },
 ];
@@ -246,6 +246,7 @@ const resultTagline = document.getElementById("result-tagline");
 const resultDesc = document.getElementById("result-desc");
 const traitBarsEl = document.getElementById("trait-bars");
 const matchNote = document.getElementById("match-note");
+const transmissionLabel = document.getElementById("transmission-label");
 
 // =========================================================================
 // SETUP: progress bulbs (one per question)
@@ -377,6 +378,7 @@ function findBestMatch(userVector) {
 function finishQuiz() {
   screenQuiz.hidden = true;
   screenResults.hidden = false;
+  transmissionLabel.hidden = false;
 
   const maxPossible = computeMaxPossible();
   const userVector = normalizeScore(rawScore, maxPossible);
@@ -455,6 +457,7 @@ function resetQuiz() {
 
   screenResults.hidden = true;
   resultCard.hidden = true;
+  transmissionLabel.hidden = true;
   screenIntro.hidden = false;
 }
 
