@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Which Stranger Things Character Are You?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ambient floating spore/particle background, purely decorative -->
+<div class="upside-down-particles" id="particles" aria-hidden="true"></div>
+
+<main class="app">
+
+  <!-- ===================== INTRO SCREEN ===================== -->
+  <section class="screen screen--intro" id="screen-intro">
+    <p class="eyebrow">HAWKINS NATIONAL LABORATORY // PERSONALITY FILE</p>
+    <h1 class="logo-title">
+      <span class="flicker">WHICH</span>
+      <span class="logo-title__main">STRANGER THINGS</span>
+      <span class="flicker">CHARACTER ARE YOU?</span>
+    </h1>
+    <p class="intro-copy">
+      Twelve questions. Five traits measured in the dark. Answer honestly —
+      the Upside Down doesn't care what you wish were true.
+    </p>
+    <button class="btn btn--primary" id="btn-start">
+      <span class="btn__radio-dot"></span> START TRANSMISSION
+    </button>
+    <p class="intro-footnote">No account needed. Nothing is saved. It stays between you and Hawkins.</p>
+  </section>
+
+  <!-- ===================== QUIZ SCREEN ===================== -->
+  <section class="screen screen--quiz" id="screen-quiz" hidden>
+    <div class="quiz-header">
+      <span class="file-label" id="file-label">FILE 01/12</span>
+      <div class="bulb-track" id="bulb-track" aria-hidden="true"></div>
+    </div>
+
+    <h2 class="question-text" id="question-text">Question text goes here</h2>
+
+    <div class="answers" id="answers">
+      <!-- answer buttons injected by script.js -->
+    </div>
+  </section>
+
+  <!-- ===================== RESULTS SCREEN ===================== -->
+  <section class="screen screen--results" id="screen-results" hidden>
+    <p class="eyebrow">TRANSMISSION COMPLETE</p>
+
+    <!-- the alphabet wall: lights spell out the matched character's name -->
+    <div class="alphabet-wall" id="alphabet-wall" aria-hidden="true"></div>
+
+    <div class="result-card" id="result-card" hidden>
+      <div class="result-icon" id="result-icon"></div>
+      <h2 class="result-name" id="result-name">Character Name</h2>
+      <p class="result-tagline" id="result-tagline">Tagline goes here.</p>
+      <p class="result-desc" id="result-desc">Description goes here.</p>
+
+      <div class="trait-bars" id="trait-bars">
+        <!-- trait bars injected by script.js -->
+      </div>
+
+      <p class="match-note" id="match-note"></p>
+
+      <button class="btn btn--secondary" id="btn-restart">RUN IT BACK</button>
+    </div>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
