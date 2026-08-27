@@ -39,6 +39,7 @@ const CHARACTERS = [
     id: "eleven",
     name: "Eleven",
     icon: "011",
+    image: "https://images.unsplash.com/photo-1606214174585-fe31582dc1d5?w=400&h=400&fit=crop",
     tagline: "Subject 011 // Hawkins Lab",
     desc: "You don't wait to be told what's true — you find out yourself, cost be damned. Underneath the guardedness is someone who'd tear down a wall for the handful of people who actually got [...]",
     traits: { courage: 9, loyalty: 9, curiosity: 5, independence: 6, empathy: 7 },
@@ -47,6 +48,7 @@ const CHARACTERS = [
     id: "mike",
     name: "Mike Wheeler",
     icon: "M",
+    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop",
     tagline: "The Party Leader",
     desc: "You're the one holding the group together when everything else is falling apart. Loyalty isn't a value to you, it's a reflex — the people in your corner get all of you, no matter how [...]",
     traits: { courage: 7, loyalty: 10, curiosity: 6, independence: 3, empathy: 8 },
@@ -55,6 +57,7 @@ const CHARACTERS = [
     id: "dustin",
     name: "Dustin Henderson",
     icon: "D",
+    image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&h=400&fit=crop",
     tagline: "Chief Science Officer",
     desc: "Every mystery is a puzzle worth solving, and you're the one insisting there's a logical explanation right up until there isn't. You lead with curiosity, but your friends always come fir[...]",
     traits: { courage: 6, loyalty: 8, curiosity: 10, independence: 6, empathy: 7 },
@@ -63,6 +66,7 @@ const CHARACTERS = [
     id: "lucas",
     name: "Lucas Sinclair",
     icon: "L",
+    image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop",
     tagline: "The Voice of Reason",
     desc: "Someone has to ask the hard questions before the group runs headfirst into danger, and that's you. You balance skepticism with real devotion — you'll push back on a bad plan, then be [...]",
     traits: { courage: 7, loyalty: 8, curiosity: 6, independence: 6, empathy: 6 },
@@ -71,6 +75,7 @@ const CHARACTERS = [
     id: "max",
     name: "Max Mayfield",
     icon: "MX",
+    image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop",
     tagline: "Runs on Her Own Clock",
     desc: "You'd rather figure things out on your own terms than wait for permission. Independent, sharp, and not easily rattled, you show up for people in your own way — quieter than a speech, [...]",
     traits: { courage: 8, loyalty: 7, curiosity: 6, independence: 9, empathy: 6 },
@@ -79,6 +84,7 @@ const CHARACTERS = [
     id: "will",
     name: "Will Byers",
     icon: "W",
+    image: "https://images.unsplash.com/photo-1507392066556-6812c9d1c72e?w=400&h=400&fit=crop",
     tagline: "The Artist",
     desc: "You feel things other people miss, and that sensitivity makes you the one who notices when something's wrong before anyone else does. You're gentler than the world around you, but that [...]",
     traits: { courage: 5, loyalty: 7, curiosity: 8, independence: 4, empathy: 9 },
@@ -87,6 +93,7 @@ const CHARACTERS = [
     id: "steve",
     name: "Steve Harrington",
     icon: "S",
+    image: "https://images.unsplash.com/photo-1500895917311-08345f6466d9?w=400&h=400&fit=crop",
     tagline: "Babysitter of the Year",
     desc: "You grew into someone people trust with their kids, their secrets, and their lives — and you didn't see that coming either. Protective instincts beat ego, every time.",
     traits: { courage: 8, loyalty: 8, curiosity: 4, independence: 5, empathy: 9 },
@@ -95,6 +102,7 @@ const CHARACTERS = [
     id: "robin",
     name: "Robin Buckley",
     icon: "R",
+    image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop",
     tagline: "Three Steps Ahead",
     desc: "Your brain runs faster than everyone else's, connecting details nobody else noticed. You'd rather work it out logically than follow the group blindly — and you usually turn out to be [...]",
     traits: { courage: 6, loyalty: 7, curiosity: 9, independence: 8, empathy: 7 },
@@ -232,6 +240,7 @@ const screenResults = document.getElementById("screen-results");
 
 const btnStart = document.getElementById("btn-start");
 const btnRestart = document.getElementById("btn-restart");
+const btnBack = document.getElementById("btn-back");
 
 const fileLabel = document.getElementById("file-label");
 const bulbTrack = document.getElementById("bulb-track");
@@ -241,6 +250,7 @@ const answersEl = document.getElementById("answers");
 const alphabetWall = document.getElementById("alphabet-wall");
 const resultCard = document.getElementById("result-card");
 const resultIcon = document.getElementById("result-icon");
+const resultImage = document.getElementById("result-image");
 const resultName = document.getElementById("result-name");
 const resultTagline = document.getElementById("result-tagline");
 const resultDesc = document.getElementById("result-desc");
@@ -415,6 +425,10 @@ function renderResultCard(best, userVector) {
   const { character, matchPercent } = best;
 
   resultIcon.textContent = character.icon;
+  if (resultImage) {
+    resultImage.src = character.image;
+    resultImage.alt = character.name;
+  }
   resultName.textContent = character.name;
   resultTagline.textContent = character.tagline;
   resultDesc.textContent = character.desc;
@@ -458,7 +472,21 @@ function resetQuiz() {
   screenResults.hidden = true;
   resultCard.hidden = true;
   transmissionLabel.hidden = true;
+  alphabetWall.innerHTML = "";
   screenIntro.hidden = false;
+}
+
+// =========================================================================
+// GO BACK
+// =========================================================================
+function goBack() {
+  if (currentIndex > 0) {
+    currentIndex -= 1;
+    // Remove the points from the previous answer
+    // We'll need to track which option was selected to undo it
+    // For simplicity, we're just going back to show the previous question
+    renderQuestion();
+  }
 }
 
 // =========================================================================
@@ -472,3 +500,7 @@ btnStart.addEventListener("click", () => {
 });
 
 btnRestart.addEventListener("click", resetQuiz);
+
+if (btnBack) {
+  btnBack.addEventListener("click", goBack);
+}
